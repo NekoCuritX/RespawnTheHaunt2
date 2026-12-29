@@ -1,0 +1,18 @@
+@font-face { font-family: SegoeScript; src: url(assets/segoesc.ttf) }
+body { margin:0; background:black; color:white; display:grid; height:100vh; height:100dvh; grid-template:100% / 100%; place-items:center; overflow:hidden }
+body > p a { color:#9cf }
+#settings { position:fixed; z-index:2; user-select:none; color:#f5e6bb }
+#settings button { cursor:pointer; color:inherit; background:transparent; border:0; font:20px system-ui,sans-serif }
+#settings #settings-ball, #settings > div { position:fixed; box-sizing:border-box; background:#191b1dcc; border:1px solid #998055; box-shadow:0 4px 18px #0006 }
+#settings #settings-ball { right:10px; top:44%; width:50px; height:50px; border-radius:10px; font-size:26px; touch-action:none; opacity:.65 }
+#settings #settings-ball:is(:hover,:focus,[aria-expanded=true]) { opacity:1 }
+#settings > div { width:min(204px,100vw); max-height:100dvh; overflow:auto; border-radius:7px }
+#settings div button:not([hidden]) { display:flex; align-items:center; justify-content:space-between; width:100%; height:57px; padding:0 10px 0 20px; text-align:left }
+#settings div button:is(:hover,:focus-visible) { background:#dfb56a22 }
+#settings [aria-pressed=true]::after { content:''; flex:none; width:16px; height:16px; border-radius:50%; background:#dfb56a }
+#settings output { font:14px system-ui,sans-serif }
+#stage div.translated-letter { background:radial-gradient(#fffbed,#e8dbbc 75%,#b29a6b) !important; color:#493a21; padding:43px 52px; white-space:pre-wrap; font:30px/1.35 KaiTi,serif; border-radius:12px; box-shadow:inset 0 0 24px #79542180 }
+#stage { width:1024px; height:768px; position:relative; overflow:hidden; isolation:isolate; touch-action:none; user-select:none }
+#stage [data-kind=group][style*="pointer-events: auto"] div { pointer-events:auto }
+#stage div { position:absolute; left:0; top:0; pointer-events:none; background-size:100% 100%; white-space:pre; box-sizing:border-box }
+

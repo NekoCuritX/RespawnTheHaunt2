@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Haunt 2 · Neo1.0</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Haunt"></main>
+<aside id="settings" hidden>
+  <button id="settings-ball" aria-expanded="false" aria-controls="options">⚙</button>
+  <div id="options" hidden>
+    <button id="easy-puzzle" aria-pressed="false"></button>
+    <button id="unlimited-hints" aria-pressed="false"></button>
+    <button id="locale" aria-expanded="false" aria-controls="languages"></button>
+    <button id="reload"></button>
+    <button id="reset"></button>
+    <button id="hide-ball"></button>
+    <output id="settings-status"></output>
+  </div>
+  <div id="languages" hidden>
+    <button lang="en" data-locale="en_us">English</button>
+    <button lang="zh-CN" data-locale="zh_cn">中文</button>
+  </div>
+</aside>
+<script>
+if (!['http:', 'https:'].includes(location.protocol)) {
+  document.body.innerHTML = '<p>请通过 HTTP 服务器运行游戏。<br>Run an HTTP server in the game folder:<br><code>python -m http.server 8000 --bind 127.0.0.1</code><br><a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a></p>';
+} else {
+  for (const src of ['settings.js','game.js','script.js']) {
+    const script=document.createElement('script');
+    script.async=false;
+    script.src=src+'?v=neo10-4';
+    document.body.append(script);
+  }
+}
+</script>
+</body>
+</html>
