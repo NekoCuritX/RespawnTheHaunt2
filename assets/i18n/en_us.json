@@ -7,6 +7,8 @@
     "language": "Language",
     "reload": "Reload",
     "reset": "Reset game",
+    "fullscreen": "Fullscreen",
+    "fullscreenError": "Fullscreen unavailable.",
     "hide": "Hide button",
     "confirmReset": "Erase all game progress and start over? Your settings will be kept. This cannot be undone.",
     "resetError": "Could not clear saved progress.",

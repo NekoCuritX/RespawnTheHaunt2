@@ -161,6 +161,11 @@ const display={contentWidth:1024,contentHeight:768,newGroup:()=>node('group'),ne
   newText:factory('text'),newRetinaText:factory('text'),newLine:factory('line'),newRect:factory('rect'),newCircle:factory('circle'),newRoundedRect:factory('rounded'),
   TopLeftReferencePoint:[0,0],BottomRightReferencePoint:[100,100],CenterLeftReferencePoint:[0,50],TopCenterReferencePoint:[50,0],
   getCurrentStage:()=>({setFocus:(_,o)=>focus=o})};
+if (navigator.userAgentData?.mobile ||
+    (matchMedia('(pointer: coarse)').matches && Math.min(screen.width,screen.height)<600)) {
+  document.body.classList.add('phone');
+  document.querySelector('#close-rotate-hint').onclick=()=>document.querySelector('#rotate-hint').remove();
+}
 // Scale only the presentation; game coordinates stay in the original viewport.
 function fitStage(){
   const scale=Math.min(document.body.clientWidth/display.contentWidth,

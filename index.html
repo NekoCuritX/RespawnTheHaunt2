@@ -9,6 +9,17 @@
 </head>
 <body>
 <main id="stage" aria-label="The Haunt"></main>
+<div id="rotate-hint" role="status">
+  <button id="close-rotate-hint" type="button" aria-label="Close rotation hint">×</button>
+  <svg aria-hidden="true" width="148" height="148" viewBox="-14 -14 128 128" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <rect x="32" y="17" width="36" height="66" rx="6"/>
+      <path d="M45 76h10"/>
+    </g>
+    <path d="M-2 32A55 55 0 0 1 32 -2m-11-4 11 4-4 11M102 68A55 55 0 0 1 68 102m11 4-11-4 4-11"/>
+  </svg>
+  Rotate your phone to landscape
+</div>
 <aside id="settings" hidden>
   <button id="settings-ball" aria-expanded="false" aria-controls="options">⚙</button>
   <div id="options" hidden>
@@ -17,6 +28,7 @@
     <button id="locale" aria-expanded="false" aria-controls="languages"></button>
     <button id="reload"></button>
     <button id="reset"></button>
+    <button id="fullscreen" aria-pressed="false"></button>
     <button id="hide-ball"></button>
     <output id="settings-status"></output>
   </div>

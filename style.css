@@ -1,6 +1,28 @@
 @font-face { font-family: SegoeScript; src: url(assets/segoesc.ttf) }
 body { margin:0; background:black; color:white; display:grid; height:100vh; height:100dvh; grid-template:100% / 100%; place-items:center; overflow:hidden }
 body > p a { color:#9cf }
+#rotate-hint { display:none }
+#close-rotate-hint { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:calc(12px + env(safe-area-inset-right)); width:44px; height:44px; padding:0; border:1px solid #998055; border-radius:50%; background:#191b1dcc; color:inherit; font:30px/1 system-ui,sans-serif; cursor:pointer }
+@media (orientation:portrait) {
+  .phone #rotate-hint { display:flex; position:fixed; inset:0; z-index:3; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:24px; background:#000c; color:#f5e6bb; text-align:center; font:18px/1.5 system-ui,sans-serif; touch-action:none }
+  #rotate-hint g, #rotate-hint svg > path { transform-box:fill-box; transform-origin:center; animation:rotate-phone 2.4s ease-in-out infinite }
+  #rotate-hint svg > path { stroke:#dfb56a; animation-name:rotate-arrows }
+}
+@keyframes rotate-phone {
+  0% { opacity:0; transform:rotate(0deg) }
+  10%,20% { opacity:1; transform:rotate(0deg) }
+  58%,84% { opacity:1; transform:rotate(90deg) }
+  94%,100% { opacity:0; transform:rotate(90deg) }
+}
+@keyframes rotate-arrows {
+  0%,10% { opacity:0; transform:rotate(-32deg) }
+  22%,54% { opacity:1 }
+  70%,100% { opacity:0; transform:rotate(32deg) }
+}
+@media (prefers-reduced-motion:reduce) {
+  #rotate-hint g { animation-duration:4s }
+  #rotate-hint svg > path { animation:none }
+}
 #settings { position:fixed; z-index:2; user-select:none; color:#f5e6bb }
 #settings button { cursor:pointer; color:inherit; background:transparent; border:0; font:20px system-ui,sans-serif }
 #settings #settings-ball, #settings > div { position:fixed; box-sizing:border-box; background:#191b1dcc; border:1px solid #998055; box-shadow:0 4px 18px #0006 }
