@@ -8307,26 +8307,12 @@ function lua_GMhints_2_0(G,u) { return function(...args) {
   const r = args.slice(0,0), cells = []; let pc = 0, top;
   dispatch: for (;;) { switch (pc) {
   case 0:
-    r[0] = G["configTable"];
-    r[0] = r[0]["mothsFound"];
-    if (!(r[0] === 0)) { pc = 4; break; };
-    { pc = 44; break; };
-  case 4:
-    r[0] = G["configTable"];
-    r[1] = "hintLock";
-    r[2] = u[0].v;
-    r[1] = join(r[1], r[2]);
-    r[0][r[1]] = 1;
-    r[0] = G["configTable"];
-    r[1] = G["configTable"];
-    r[1] = r[1]["mothsFound"];
-    r[1] = r[1] - 1;
-    r[0]["mothsFound"] = r[1];
-    r[0] = G["configTable"];
-    r[1] = G["configTable"];
-    r[1] = r[1]["mothsSpent"];
-    r[1] = r[1] + 1;
-    r[0]["mothsSpent"] = r[1];
+    if (!gameSettings.unlimitedHints) {
+      if (G.configTable.mothsFound === 0) { pc = 44; break; }
+      G.configTable.mothsFound--;
+      G.configTable.mothsSpent++;
+    }
+    G.configTable['hintLock' + u[0].v] = 1;
     r[0] = G["saveData"];
     r[0]();
     r[0] = G["updateMothText"];
@@ -15229,14 +15215,24 @@ function lua_GMpuzzle_7_1(G,u) { return function(...args) {
     r[5] = u[12].v;
     r[4] = r[4] - r[5];
     r[3]["y"] = r[4];
-    { pc = 243; break; };
+    if (!gameSettings.easyPuzzle) return true;
+    // 指针捕获后，初始触摸对象不会随拖动改变，直接检测对应槽位。
+    { pc = 144; break; }
   case 140:
     if (!(r[1] === "ended")) { pc = 142; break; };
     { pc = 144; break; };
   case 142:
     if ((r[1] === "cancelled")) { pc = 144; break; };
     { pc = 243; break; };
-  case 144:
+  case 144: {
+    const id = u[3].v;
+    const bounds = u[15].v[id].el.getBoundingClientRect();
+    const {clientX, clientY} = r[0];
+    const fits = clientX >= bounds.left && clientX < bounds.right &&
+                 clientY >= bounds.top && clientY < bounds.bottom;
+    if (!fits && r[1] === 'moved') return true;
+    u[14].v = fits ? id : 0;
+  }
     r[3] = u[4].v;
     r[4] = r[3]; r[3] = r[3]["removeSelf"];
     r[3](r[4]);
